@@ -42,6 +42,7 @@ export function useNavigation(): ComputedRef<NavItem[]> {
                     { label: 'Håndbold', href: '/tilmeldinger/haandbold' },
                     { label: 'Floorball', href: '/tilmeldinger/floorball' },
                     { label: 'Dart', href: '/tilmeldinger/dart' },
+                    { label: 'Padel', href: '/tilmeldinger/padel' },
                     { label: 'Esport', href: '/tilmeldinger/esport' },
                     { label: 'Familiemedlemskab', href: '/tilmeldinger/familiemedlemskab' },
                     { label: 'Ungdomsklub', href: '/tilmeldinger/ungdomsklub' },

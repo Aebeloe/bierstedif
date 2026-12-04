@@ -16,6 +16,7 @@ const tabs = [
     { key: 'Haandbold', label: 'Håndbold' },
     { key: 'Floorball', label: 'Floorball' },
     { key: 'Dart', label: 'Dart' },
+    { key: 'Padel', label: 'Padel' },
     { key: 'Esport', label: 'Esport' },
     { key: 'Familiemedlemskab', label: 'Familiemedlemskab' },
     { key: 'Ungdomsklub', label: 'Ungdomsklub' },
