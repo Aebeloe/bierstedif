@@ -2,7 +2,7 @@
 import MainLayout from '@/layouts/MainLayout.vue';
 import PageHero from '@/components/PageHero.vue';
 import ConventusIframe from '@/components/ConventusIframe.vue';
-import { Head } from '@inertiajs/vue3';
+import { Head, Link } from '@inertiajs/vue3';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 
 defineOptions({ layout: MainLayout });
@@ -22,30 +22,6 @@ const courts = [
 ];
 const combinedUrl = bookingUrl('ressource', [PADELBANE_1, PADELBANE_2]);
 
-const medlemskabVilkaar = [
-    'Du kan have én aktiv booking ad gangen, og du kan booke banen lige så tit uden at skulle betale hver gang.',
-    'Alle spillere på banen skal have medlemskab, ellers opkræves der en udregnet andel for dem, som ikke er medlem.',
-    'Du kan booke 60 eller 120 minutter.',
-    'Der kan bookes baner op til 14 dage frem i tiden.',
-    'Du får tilsendt en kode, som giver adgang til området. Du får en ny, hver gang du booker.',
-    'Koden giver også adgang til omklædning og toilet.',
-];
-
-const medlemskabPriser = [
-    'Helårsabonnement: 998 kr.',
-    'Forår-/sommerabonnement (marts-august): 698 kr.',
-    'UNG (til og med 18 år) helårsabonnement: 668 kr.',
-    'UNG (til og med 18 år) forår-/sommerabonnement: 499 kr.',
-];
-
-const payAndPlayVilkaar = [
-    'Du booker en bane og betaler med det samme.',
-    'Du får tilsendt en kode, som giver adgang til området.',
-    'Du kan booke 60 eller 120 minutter.',
-    'Der kan bookes baner op til 21 dage frem i tiden.',
-    'Koden giver også adgang til omklædning og toilet.',
-];
-
 const sandbox = 'allow-scripts allow-same-origin allow-popups allow-forms allow-modals';
 
 // Rendered conditionally rather than hidden with CSS so only the visible iframes load.
@@ -64,43 +40,30 @@ onBeforeUnmount(() => desktopQuery.removeEventListener('change', onBreakpointCha
     <div class="px-4 py-12 md:py-16">
         <div class="mx-auto max-w-3xl">
             <div class="rounded-xl bg-white p-6 shadow-md md:p-8">
-                <h2 class="text-xl font-bold">Padel i Biersted IF</h2>
+                <h2 class="text-xl font-bold">Velkommen til Padel i Biersted IF</h2>
                 <p class="mt-4 leading-relaxed text-bif-muted">
-                    Spil padel i Biersted IF!
+                    Vil du prøve en af de hurtigst voksende sportsgrene i Danmark? Så kom og spil padel i Biersted IF!
                 </p>
-            </div>
-
-            <div class="mt-8 rounded-xl bg-white p-6 shadow-md md:p-8">
-                <h2 class="text-xl font-bold">Medlemskaber</h2>
                 <p class="mt-4 leading-relaxed text-bif-muted">
-                    For dig som vil spille ofte og være en del af de events, som løber hen over året.
+                    Vi har to nye udendørsbaner som står klar til at blive brugt af alle med interesse.
                 </p>
-                <h3 class="mt-6 font-bold">Vilkår</h3>
-                <ul class="mt-2 list-disc space-y-1 pl-5 leading-relaxed text-bif-muted">
-                    <li v-for="item in medlemskabVilkaar" :key="item">{{ item }}</li>
-                </ul>
-                <h3 class="mt-6 font-bold">Priser</h3>
-                <ul class="mt-2 list-disc space-y-1 pl-5 leading-relaxed text-bif-muted">
-                    <li v-for="item in medlemskabPriser" :key="item">{{ item }}</li>
-                </ul>
-            </div>
-
-            <div class="mt-8 rounded-xl bg-white p-6 shadow-md md:p-8">
-                <h2 class="text-xl font-bold">Pay and play</h2>
                 <p class="mt-4 leading-relaxed text-bif-muted">
-                    For dig som vil være fleksibel, eller som har lyst til at prøve spillet.
+                    Du har to muligheder til at få adgang til banerne, du kan vælge mellem et medlemskab eller ”pay and play”.
                 </p>
-                <h3 class="mt-6 font-bold">Vilkår</h3>
-                <ul class="mt-2 list-disc space-y-1 pl-5 leading-relaxed text-bif-muted">
-                    <li v-for="item in payAndPlayVilkaar" :key="item">{{ item }}</li>
-                </ul>
-                <h3 class="mt-6 font-bold">Priser</h3>
-                <ul class="mt-2 list-disc space-y-1 pl-5 leading-relaxed text-bif-muted">
-                    <li>100 kr. pr. time</li>
-                </ul>
+                <Link href="/tilmeldinger/padel/vilkaar" class="mt-4 inline-block font-medium text-bif-accent hover:underline">
+                    Se vilkår
+                </Link>
             </div>
 
             <ConventusIframe v-if="conventusUrl" :src="conventusUrl" class="mt-8 rounded-xl shadow-md" />
+
+            <div class="mt-8 rounded-xl bg-white p-6 shadow-md md:p-8">
+                <h2 class="text-xl font-bold">Pay and play</h2>
+                <ul class="mt-4 list-disc space-y-1 pl-5 leading-relaxed text-bif-muted">
+                    <li>Kl. 16.00-22.00: 150 kr. pr. time</li>
+                    <li>Øvrige tider: 100 kr. pr. time</li>
+                </ul>
+            </div>
         </div>
 
         <div class="mx-auto mt-8 max-w-6xl">
