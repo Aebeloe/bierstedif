@@ -6,7 +6,7 @@ import { Head, Link } from '@inertiajs/vue3';
 defineOptions({ layout: MainLayout });
 
 const medlemskabVilkaar = [
-    'Du kan have én aktiv booking ad gangen, og du kan booke banen lige så tit uden at skulle betale hver gang.',
+    'Du kan have to aktive bookinger ad gangen, og du kan booke banen lige så tit uden at skulle betale hver gang.',
     'Alle spillere på banen skal have medlemskab, ellers opkræves der en udregnet andel for dem, som ikke er medlem.',
     'Du kan booke 60 eller 120 minutter.',
     'Der kan bookes baner op til 14 dage frem i tiden.',
@@ -15,10 +15,10 @@ const medlemskabVilkaar = [
 ];
 
 const medlemskabPriser = [
-    'Helårsabonnement: 998 kr.',
-    'Forår-/sommerabonnement (marts-august): 698 kr.',
-    'UNG (til og med 18 år) helårsabonnement: 668 kr.',
-    'UNG (til og med 18 år) forår-/sommerabonnement: 499 kr.',
+    '12 månedersabonnement: 998 kr.',
+    '6 månedersabonnement: 698 kr.',
+    'UNG til 18 år 12 månedersabonnement: 688 kr.',
+    'UNG til 18 år 6 månedersabonnement: 499 kr.',
 ];
 
 const payAndPlayVilkaar = [
