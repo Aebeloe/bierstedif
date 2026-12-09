@@ -30,6 +30,13 @@ const bookingUrl =
                 <p class="mt-4 leading-relaxed text-bif-muted">
                     Du har to muligheder til at få adgang til banerne, du kan vælge mellem et medlemskab eller ”pay and play”.
                 </p>
+                <p class="mt-4 leading-relaxed text-bif-muted">
+                    Har du spørgsmål er du velkommen til at kontakte Morten på
+                    <a href="tel:+4522557785" class="whitespace-nowrap text-bif-accent hover:underline">2255 7785</a>, Kristian
+                    <a href="tel:+4522265346" class="whitespace-nowrap text-bif-accent hover:underline">2226 5346</a> eller Pernille
+                    <a href="tel:+4551682729" class="whitespace-nowrap text-bif-accent hover:underline">5168 2729</a>. Alternativt send en mail til
+                    <a href="mailto:padel@bierstedif.dk" class="text-bif-accent hover:underline">padel@bierstedif.dk</a>
+                </p>
                 <Link href="/tilmeldinger/padel/vilkaar" class="mt-4 inline-block font-medium text-bif-accent hover:underline">
                     Se vilkår
                 </Link>

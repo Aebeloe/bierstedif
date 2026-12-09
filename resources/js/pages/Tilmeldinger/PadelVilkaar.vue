@@ -18,7 +18,7 @@ const medlemskabPriser = [
     '12 månedersabonnement: 998 kr.',
     '6 månedersabonnement: 698 kr.',
     'UNG til 18 år 12 månedersabonnement: 688 kr.',
-    'UNG til 18 år 6 månedersabonnement: 499 kr.',
+    'UNG til 18 år 6 månedersabonnement: 468 kr.',
 ];
 
 const payAndPlayVilkaar = [
