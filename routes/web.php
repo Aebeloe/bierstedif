@@ -42,7 +42,7 @@ Route::prefix('tilmeldinger')->name('tilmeldinger.')->group(function () {
     Route::get('/oevrige-hold', fn () => app(PageController::class)->tilmelding('OevrigeHold'))->name('oevrige-hold');
     Route::get('/mosefesten', fn () => app(ShiftController::class)->publicIndex('mosefesten', 'Tilmeldinger/Mosefesten'))->name('mosefesten');
     Route::post('/mosefesten/{shift}/claim', [ShiftController::class, 'claim'])->name('mosefesten.claim')->middleware('throttle:10,1');
-    Route::get('/julehop', fn () => app(ShiftController::class)->publicIndex('julehop', 'Tilmeldinger/Julehop', showFull: true))->name('julehop');
+    Route::get('/julehop', fn () => app(ShiftController::class)->publicIndex('julehop', 'Tilmeldinger/Julehop', showFull: true, fullNames: true))->name('julehop');
     Route::post('/julehop/{shift}/claim', [ShiftController::class, 'claim'])->name('julehop.claim')->middleware('throttle:10,1');
     Route::get('/login', fn () => inertia('Tilmeldinger/Login'))->name('conventus-login');
 });

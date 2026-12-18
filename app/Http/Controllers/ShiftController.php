@@ -17,7 +17,7 @@ class ShiftController extends Controller
         return Setting::get("{$event}_public", '0') === '1';
     }
 
-    public function publicIndex(string $event, string $component, bool $showFull = false)
+    public function publicIndex(string $event, string $component, bool $showFull = false, bool $fullNames = false)
     {
         if (! Auth::check() && ! self::isPublic($event)) {
             abort(404);
@@ -28,14 +28,14 @@ class ShiftController extends Controller
             ->orderBy('start_time')
             ->get();
 
-        $grouped = $shifts->groupBy(fn (Shift $s) => $s->group_id)->map(function ($group) {
+        $grouped = $shifts->groupBy(fn (Shift $s) => $s->group_id)->map(function ($group) use ($fullNames) {
             $first = $group->first();
             $unclaimed = $group->first(fn (Shift $s) => ! $s->isClaimed());
             $claimedNames = $group->filter(fn (Shift $s) => $s->isClaimed())
-                ->map(fn (Shift $s) => $s->volunteer_name
-                    ? explode(' ', $s->volunteer_name)[0]
-                    : ($s->assignee?->name ? explode(' ', $s->assignee->name)[0] : null)
-                )->filter()->values();
+                ->map(fn (Shift $s) => $s->volunteer_name ?: $s->assignee?->name)
+                ->filter()
+                ->map(fn (string $name) => $fullNames ? $name : explode(' ', $name)[0])
+                ->values();
 
             return [
                 'id' => $unclaimed?->id ?? $first->id,
