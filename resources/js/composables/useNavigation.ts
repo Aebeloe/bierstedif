@@ -47,7 +47,7 @@ export function useNavigation(): ComputedRef<NavItem[]> {
                     { label: 'Familiemedlemskab', href: '/tilmeldinger/familiemedlemskab' },
                     { label: 'Ungdomsklub', href: '/tilmeldinger/ungdomsklub' },
                     { label: 'Øvrige Hold', href: '/tilmeldinger/oevrige-hold' },
-                    ...(julehopVisible ? [{ label: 'Julehop', href: '/tilmeldinger/julehop' }] : []),
+                    ...(julehopVisible ? [{ label: 'Frivillig til Julehop', href: '/tilmeldinger/julehop' }] : []),
                     { label: 'Login', href: '/tilmeldinger/login' },
                 ],
             },
