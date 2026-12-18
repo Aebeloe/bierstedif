@@ -17,7 +17,7 @@ class ShiftController extends Controller
         return Setting::get("{$event}_public", '0') === '1';
     }
 
-    public function publicIndex(string $event, string $component)
+    public function publicIndex(string $event, string $component, bool $showFull = false)
     {
         if (! Auth::check() && ! self::isPublic($event)) {
             abort(404);
@@ -49,7 +49,7 @@ class ShiftController extends Controller
                 'available' => $group->filter(fn (Shift $s) => ! $s->isClaimed())->count(),
                 'claimed_names' => $claimedNames,
             ];
-        })->filter(fn ($group) => $group['available'] > 0)->values();
+        })->filter(fn ($group) => $showFull || $group['available'] > 0)->values();
 
         return Inertia::render($component, [
             'shifts' => $grouped,
