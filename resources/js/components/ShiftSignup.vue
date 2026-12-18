@@ -136,6 +136,7 @@ const showDateInRows = computed(() => currentFilter.value?.type === 'category');
                                 <p class="mt-0.5 text-sm text-gray-500">
                                     <template v-if="showDateInRows">{{ formatDateLong(shift.start_time) }} </template>
                                     {{ formatTime(shift.start_time) }} &ndash; {{ formatTime(shift.end_time) }}
+                                    &middot; {{ shift.claimed }} af {{ shift.total }} taget
                                 </p>
 
                                 <!-- Numbered volunteer list -->
